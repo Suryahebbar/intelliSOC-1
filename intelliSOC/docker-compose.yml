@@ -1,0 +1,63 @@
+version: '3.8'
+
+services:
+  # MongoDB Database
+  mongodb:
+    image: mongo:7.0
+    container_name: intellisoc-mongodb
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: intellisoc123
+      MONGO_INITDB_DATABASE: intellisoc
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - intellisoc-network
+
+  # Backend API (FastAPI)
+  backend:
+    build: ./backend
+    container_name: intellisoc-backend
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - MONGODB_URL=mongodb://admin:intellisoc123@mongodb:27017/intellisoc?authSource=admin
+      - DEBUG=true
+      - CORS_ORIGINS=http://localhost:5173,http://localhost:3000
+    volumes:
+      - ./backend:/app
+    depends_on:
+      - mongodb
+    networks:
+      - intellisoc-network
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+
+  # Frontend (React + Vite)
+  frontend:
+    build: ./frontend
+    container_name: intellisoc-frontend
+    restart: unless-stopped
+    ports:
+      - "5173:5173"
+    environment:
+      - VITE_API_URL=http://localhost:8000
+      - VITE_WS_URL=ws://localhost:8000
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    depends_on:
+      - backend
+    networks:
+      - intellisoc-network
+    command: npm run dev -- --host
+
+volumes:
+  mongodb_data:
+
+networks:
+  intellisoc-network:
+    driver: bridge

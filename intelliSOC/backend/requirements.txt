@@ -1,0 +1,64 @@
+# -------------------------------
+# FastAPI & Server
+# -------------------------------
+fastapi
+uvicorn[standard]
+python-socketio
+websockets
+
+# -------------------------------
+# MongoDB
+# -------------------------------
+motor
+beanie
+pymongo
+
+# -------------------------------
+# Data Processing
+# -------------------------------
+pandas
+numpy
+pydantic
+pydantic-settings
+
+# -------------------------------
+# ML / AI / Explainability
+# -------------------------------
+scikit-learn
+shap
+
+# -------------------------------
+# Async & Streaming
+# -------------------------------
+asyncio-mqtt
+redis
+celery
+
+# -------------------------------
+# Utils
+# -------------------------------
+python-dotenv
+faker
+tzlocal
+httpx
+
+# -------------------------------
+# Testing
+# -------------------------------
+pytest
+pytest-asyncio
+pytest-cov
+locust
+
+# -------------------------------
+# Ingestion (v2.0 Native)
+# -------------------------------
+scapy
+pywin32
+
+# -------------------------------
+# Development
+# -------------------------------
+black
+ruff
+mypy
