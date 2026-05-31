@@ -17,6 +17,7 @@ export default function AlertsPage() {
     .sort((a, b) => (SEVERITY_ORDER[a.severity?.toLowerCase()] ?? 9) - (SEVERITY_ORDER[b.severity?.toLowerCase()] ?? 9))
 
   return (
+    
     <div className="alerts-view">
       <header>
         <h1 style={{ fontSize: '2rem', fontWeight: 800 }}>Security Alerts</h1>
